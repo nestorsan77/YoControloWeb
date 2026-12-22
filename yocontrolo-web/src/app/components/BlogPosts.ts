@@ -16,6 +16,7 @@ export interface BlogPost {
   author?: string;
   readTime?: string;
   tags?: string[];
+  category: 'accounts' | 'expenses' | 'saving';
   content?: string;
   titleEn?: string;
   dateEn?: string;
@@ -31,6 +32,7 @@ balanceGuide,
   "seoTitle": "Controlar suscripciones y gastos fijos: guía práctica",
   "seoTitleEn": "Track subscriptions and fixed expenses: a practical guide",
   "slug": "controlar-suscripciones-gastos-fijos",
+    category: 'expenses',
   "date": "11 de octubre, 2026",
   "dateEn": "11 October 2026",
   "publishedAt": "2026-10-11T00:00:00.000Z",
@@ -109,6 +111,7 @@ balanceGuide,
     seoTitle: 'Centraliza tus cuentas y pagos en un solo lugar | YoControlo',
     seoTitleEn: 'Bring your accounts and payments together | YoControlo',
     slug: 'cuentas-y-tarjetas-en-un-solo-lugar',
+    category: 'accounts',
     date: '28 de septiembre, 2026',
     dateEn: '28 September 2026',
     publishedAt: '2026-09-28T00:00:00.000Z',
@@ -195,6 +198,7 @@ balanceGuide,
     seoTitle: "Gastos hormiga: ejemplos y calculadora de gastos",
     seoTitleEn: "Small expenses: examples and a spending calculator",
     slug: "gastos-hormiga-como-controlarlos",
+    category: 'expenses',
     date: "6 de septiembre, 2026",
     dateEn: "6 September 2026",
     publishedAt: "2026-09-06T00:00:00.000Z",
@@ -211,6 +215,7 @@ balanceGuide,
     title: "Cómo controlar tus gastos sin depender del banco",
     titleEn: "How to track your spending without relying on your bank",
     slug: "controlar-gastos-sin-banco",
+    category: 'expenses',
     date: "13 de septiembre, 2025",
     dateEn: "13 September 2025",
     excerpt: "Técnicas prácticas y privacidad: aprende a registrar y controlar tus gastos diarios usando efectivo, sobres, plantillas y herramientas offline.",
@@ -342,33 +347,40 @@ date,category,amount,method,tag,notes
 
       <p>Recuerda: la clave es la constancia. Un poco cada día y una revisión semanal hacen maravillas a largo plazo.</p>
       <p>Puedes utilizar la app de YoControlo creada para gestionar tus finanzas personales de manera segura y privada, sin necesidad de conectar tus cuentas bancarias.</p>
-      <a href="https://app.yocontrolo.net" style="color: #8b5cf6; font-size: 18px;">App YoControlo</a>
+      <a href="https://app.yocontrolo.net">App YoControlo</a>
     `
   },
   {
     title: "Ahorrar con objetivos claros: guía práctica",
     titleEn: "Saving with clear goals: a practical guide",
     slug: "ahorrar-objetivos-practica",
+    readTime: "2 min",
+    category: 'saving',
     date: "10 de septiembre, 2025",
     dateEn: "10 September 2025",
-    excerpt: "Descubre cómo establecer metas financieras realistas y alcanzables para optimizar tu ahorro mensual...",
-    excerptEn: "Learn how to set realistic, achievable financial goals and improve your monthly saving routine.",
+    excerpt: "Elige un objetivo, ponle una fecha y calcula cuánto separar cada mes. Prueba con la próxima escapada de Dani.",
+    excerptEn: "Set a goal, choose a date and work out how much to put aside each month. Try it with Dani’s next trip.",
     image: "/images/blog/ahorrar-objetivos.jpg",
     author: "YoControlo",
     contentEn: `
-      <p>Clear goals make saving easier to understand and maintain.</p>
-      <ul><li>Set a specific monthly and yearly target.</li><li>Track progress with a simple visual.</li><li>Review the target when your circumstances change.</li></ul>
-      <p>A realistic plan is more valuable than an ambitious target you cannot sustain. Start with a comfortable amount, automate the habit where possible and review progress every month.</p>
+      <p>Dani wants to save €360 for a trip in six months. He’s already set aside €60. How much more does he need each month?</p>
+      <h2>Start with what’s missing</h2>
+      <p>Subtract what you already have from the cost, then divide by the number of months until you need to pay. For Dani, that comes to <strong>€300 ÷ 6 = €50 per month</strong>.</p>
+      <h2>Check the calendar</h2>
+      <p>Look at upcoming bills and instalments before deciding whether the monthly amount fits. If the hotel asks for a deposit, give that payment its own deadline.</p>
+      <h2>Review once a month</h2>
+      <p>After two months Dani has added €80 instead of €100. His remaining €220 now works out at €55 a month for four months. He can also adjust the trip budget or move the date.</p>
+      <p><a href="/en/gestion-finanzas-personales#grupos">Try splitting the hotel and museum tickets for London.</a></p>
     `,
     content: `
-      <p>Establecer metas financieras claras es clave para ahorrar. En esta guía aprenderás:</p>
-      <ul class="list-disc pl-5 my-4">
-        <li>Cómo fijar objetivos mensuales y anuales.</li>
-        <li>Cómo monitorear tu progreso con gráficos simples.</li>
-        <li>Cómo mantener motivación para alcanzar tus metas.</li>
-      </ul>
-      <p>Con una planificación inteligente, ahorrar se vuelve más fácil y predecible.</p>
-      <p>Visualiza tus avances y ajusta tus objetivos según sea necesario para mantener un ahorro constante.</p>
+      <p>Dani quiere reunir 360 € para una escapada dentro de seis meses. Ya tiene 60 € en la cuenta de ahorro. ¿Cuánto le falta cada mes?</p>
+      <h2>Empieza por lo que falta</h2>
+      <p>Resta lo que ya tienes al coste del plan y divide el resultado entre los meses que quedan hasta el pago. Para Dani son <strong>300 € ÷ 6 = 50 € al mes</strong>.</p>
+      <h2>Mira primero el calendario</h2>
+      <p>Revisa los próximos recibos y cuotas para ver si el importe encaja este mes. Si el hotel pide una señal antes del viaje, ponle una fecha propia a ese pago.</p>
+      <h2>Revisa el objetivo una vez al mes</h2>
+      <p>Después de dos meses Dani ha añadido 80 € en lugar de 100 €. Le quedan 220 € y cuatro meses, así que ahora serían 55 € al mes. También puede ajustar el presupuesto del viaje o mover la fecha.</p>
+      <p><a href="/gestion-finanzas-personales#grupos">Prueba a repartir el hotel y los museos del viaje a Londres.</a></p>
     `
   }
 ];
@@ -376,6 +388,7 @@ date,category,amount,method,tag,notes
 export const posts: BlogPost[] = blogPosts.map(p => ({
   title: p.title,
   slug: p.slug,
+  category: p.category,
   date: p.date,
   image: p.image,
   excerpt: p.excerpt

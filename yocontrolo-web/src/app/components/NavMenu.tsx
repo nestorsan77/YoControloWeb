@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from './LocalizedLink';
 import { usePathname, useRouter } from 'next/navigation';
-import { Check, ChevronDown, Globe2, LogIn, Menu, Moon, Sun, X } from 'lucide-react';
+import { Check, ChevronDown, Globe2, ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 import Brand from './Brand';
 import { commonMessages, type Locale } from '../i18n';
 import { localizedPath, unlocalizedPath } from '../localized-path';
@@ -26,10 +26,7 @@ export default function NavMenu({ locale }: { locale: Locale }) {
   ];
 
   useEffect(() => {
-    const cookieTheme = document.cookie.match(/(?:^|; )theme=(dark|light)/)?.[1];
-    const nextDark = cookieTheme ? cookieTheme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-    document.documentElement.classList.toggle('dark', nextDark);
-    const frame = window.requestAnimationFrame(() => setDark(nextDark));
+    const frame = window.requestAnimationFrame(() => setDark(document.documentElement.classList.contains('dark')));
     return () => window.cancelAnimationFrame(frame);
   }, []);
 
@@ -58,6 +55,11 @@ export default function NavMenu({ locale }: { locale: Locale }) {
     document.cookie = `theme=${next ? 'dark' : 'light'}; max-age=315360000; path=/; SameSite=Lax`;
   }
 
+  const currentPath = unlocalizedPath(pathname);
+  const section = currentPath.startsWith('/blog/') ? '/blog'
+    : ['/control-de-gastos', '/gastos-compartidos', '/pagos-recurrentes'].includes(currentPath)
+      ? '/gestion-finanzas-personales' : currentPath;
+
   async function selectLocale(nextLocale: Locale) {
     setLanguageOpen(false);
     if (nextLocale === locale) return;
@@ -71,12 +73,12 @@ export default function NavMenu({ locale }: { locale: Locale }) {
         <Brand locale={locale} />
         <div className={`yc-site-links ${open ? 'is-open' : ''}`}>
           {links.map((link) => (
-            <Link key={link.href} href={link.href} className={unlocalizedPath(pathname) === link.href ? 'is-active' : ''} onClick={() => { setOpen(false); setLanguageOpen(false); }}>
+            <Link key={link.href} href={link.href} aria-current={currentPath === link.href ? 'page' : section === link.href ? 'location' : undefined} className={section === link.href ? 'is-active' : ''} onClick={() => { setOpen(false); setLanguageOpen(false); }}>
               {link.label}
             </Link>
           ))}
-          <Link className="yc-button yc-button-secondary yc-nav-login" href="https://app.yocontrolo.net/" onClick={() => setOpen(false)}><LogIn />{messages.login}</Link>
-          <Link className="yc-button yc-button-primary yc-nav-cta" href="https://app.yocontrolo.net/" onClick={() => setOpen(false)}>{messages.signup}</Link>
+          <Link className="yc-button yc-button-secondary yc-nav-login" href="https://app.yocontrolo.net/" onClick={() => setOpen(false)}>{messages.login}</Link>
+          <Link className="yc-button yc-button-primary yc-nav-cta" href="https://app.yocontrolo.net/" onClick={() => setOpen(false)}>{messages.signup}<ArrowUpRight /></Link>
         </div>
         <div className="yc-nav-tools">
           <div className="yc-language-control" ref={languageControlRef}>

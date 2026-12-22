@@ -1,7 +1,7 @@
 import type { Locale } from './i18n';
 
 export function unlocalizedPath(path: string): string {
-  return path.replace(/^\/en(?=\/|$|[?#])/, '') || '/';
+  return path.replace(/^\/(?:es|en)(?=\/|$|[?#])/, '') || '/';
 }
 
 export function localizedPath(path: string, locale: Locale): string {

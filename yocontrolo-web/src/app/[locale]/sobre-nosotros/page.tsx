@@ -1,44 +1,70 @@
-import { pageMetadata } from '@/app/seo';
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import { ArrowRight, Eye, Heart, PawPrint, ShieldCheck } from 'lucide-react';
+import { pageMetadata } from '@/app/seo';
 import Link from '@/app/components/LocalizedLink';
-import { ArrowRight, Eye, Heart, Scale, ShieldCheck, Sparkles } from 'lucide-react';
 import PageHero from '@/app/components/PageHero';
 import { getLocale } from '@/app/i18n.server';
 
 const content = {
   es: {
-    metadata: ['Sobre nosotros','Conoce la visión, los principios y la identidad del Gato Custodio detrás de YoControlo.'],
-    hero: ['El proyecto','Control financiero sin lenguaje de banco.','YoControlo nace de una situación cotidiana: repartir el dinero entre varias cuentas tiene sentido, pero entender el conjunto no debería exigir una hoja de cálculo.'],
-    origin: ['Por qué existe','Una sola persona puede usar cuatro bancos por cuatro buenas razones.','Una cuenta para cobrar y pagar, otra por su remuneración, una plataforma para invertir y algo de efectivo. Ninguna entidad ve el dibujo completo y, normalmente, su interés es enseñarte solo su parte.','YoControlo crea esa visión conjunta sin convertirse en otro banco. La información la aportas tú, la aplicación la organiza y las decisiones siguen siendo tuyas.','El Gato Custodio','Observa, ordena y protege sin decidir por ti.'],
-    principlesHeading: ['Nuestros principios','El producto crece sobre una base estable.'],
-    principles: [[Eye,'Claridad antes que ruido','Cada pantalla debe ayudar a responder una pregunta financiera, no presumir de cantidad de datos.'],[ShieldCheck,'Seguridad por capas','Las decisiones sensibles se validan en el servidor y se acompañan con permisos, auditoría y límites.'],[Scale,'Honestidad de producto','No prometemos funciones, cifras ni protecciones que todavía no existen.'],[Heart,'Tecnología cercana','El Gato Custodio convierte un tema serio en una experiencia tranquila, reconocible y humana.']],
-    cta: ['Construcción continua','El mejor producto se construye escuchando problemas reales.','Si algo no se entiende o no funciona como debería, queremos saberlo.','Hablar con nosotros'],
+    metadata: ['Sobre nosotros', 'Conoce la historia de YoControlo, sus principios y al Gato Custodio.'],
+    hero: ['Sobre nosotros', 'Tus cuentas,', 'a tu manera.', 'La nómina en un banco, los ahorros en otro y un billete en la cartera. Creamos YoControlo para poder responder a una pregunta sencilla. ¿Cuánto tengo en total?'],
+    cat: 'El Gato Custodio',
+    story: ['De los reels a la app', 'A Dani también le pasa.', 'Paga la cena de todos, se olvida de cancelar una suscripción y, cuando llega el finde, se pregunta dónde se ha ido el dinero.', 'Dani es el protagonista de nuestros reels. El Gato Custodio lo acompaña en cada historia. En la app, el gato te recuerda que tú decides qué apuntar y qué hacer con tu dinero.', 'Jugar con las cuentas de Dani'],
+    principles: [
+      ['Todo a la vista', 'Cuentas, efectivo y gastos compartidos en un mismo lugar. Tú eliges cuánto detalle necesitas.'],
+      ['Tú decides', 'Registras los datos que quieres compartir con la app. Tus claves bancarias se quedan contigo.'],
+      ['Hablamos claro', 'Si una función todavía está en desarrollo, te lo contamos antes de que elijas un plan.'],
+    ],
+    cta: ['¿Qué te pasa a ti?', 'Cuéntanos qué parte de llevar tus cuentas te cuesta más.', 'Compartir mi idea'],
   },
   en: {
-    metadata: ['About us','Discover the vision, principles and Guardian Cat identity behind YoControlo.'],
-    hero: ['The project','Financial control without bank language.','YoControlo grew from an everyday reality: spreading money across several accounts makes sense, but understanding the whole picture should not require a spreadsheet.'],
-    origin: ['Why it exists','One person can use four banks for four very good reasons.','One account for income and bills, another for interest, an investment platform and some cash. No provider sees the whole picture, and each usually only wants to show its own part.','YoControlo creates that combined view without becoming another bank. You provide the information, the app organises it and the decisions remain yours.','The Guardian Cat','Watches, organises and protects without deciding for you.'],
-    principlesHeading: ['Our principles','The product grows on a stable foundation.'],
-    principles: [[Eye,'Clarity before noise','Every screen should answer a financial question, not boast about the amount of data.'],[ShieldCheck,'Layered security','Sensitive decisions are validated on the server with permissions, audits and limits.'],[Scale,'Product honesty','We do not promise features, numbers or protections that do not exist yet.'],[Heart,'Approachable technology','The Guardian Cat turns a serious subject into a calm, recognisable and human experience.']],
-    cta: ['Continuous improvement','The best product is built by listening to real problems.','If something is unclear or does not work as it should, we want to know.','Talk to us'],
+    metadata: ['About us', 'Meet the Guardian Cat and learn why we built YoControlo and what we stand for.'],
+    hero: ['About us', 'Your money,', 'your way.', 'A salary in one bank, savings in another and a note in your wallet. We built YoControlo to answer a simple question. How much do I have in total?'],
+    cat: 'The Guardian Cat',
+    story: ['From reels to the app', 'It happens to Dani, too.', 'He pays for everyone’s dinner, forgets to cancel a subscription and wonders where his money went by the weekend.', 'Dani is the main character in our reels. The Guardian Cat tags along in each story. In the app, the cat reminds you that you decide what to log and how to use your money.', 'Explore Dani’s expenses'],
+    principles: [
+      ['See the whole picture', 'Accounts, cash and shared expenses live in one place. You choose how much detail you need.'],
+      ['Stay in control', 'You decide what to record. Your bank login stays with you.'],
+      ['Plain language', 'If a feature is still in development, we tell you before you choose a plan.'],
+    ],
+    cta: ['What about you?', 'Tell us which part of tracking your money gives you the most trouble.', 'Share my idea'],
   },
 } as const;
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+const icons = [Eye, ShieldCheck, Heart];
+type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await getLocale(params);
   const copy = content[locale];
   return pageMetadata('/sobre-nosotros', locale, copy.metadata[0], copy.metadata[1]);
 }
 
-export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function AboutPage({ params }: Props) {
   const copy = content[await getLocale(params)];
   return <div className="yc-page">
-    <PageHero eyebrow={copy.hero[0]} icon={Sparkles} title={copy.hero[1]} description={copy.hero[2]} />
+    <PageHero scene="story" eyebrow={copy.hero[0]} icon={PawPrint} title={copy.hero[1]} accent={copy.hero[2]} description={copy.hero[3]}>
+      <span className="yc-cat-caption"><PawPrint/>{copy.cat}</span>
+    </PageHero>
     <div className="yc-page-body">
-      <section className="yc-origin-story"><div><span className="yc-eyebrow">{copy.origin[0]}</span><h2>{copy.origin[1]}</h2><p>{copy.origin[2]}</p><p>{copy.origin[3]}</p></div><div className="yc-mascot-card"><Image src="/brand/gato-custodio-mark.svg" alt={copy.origin[4]} width={260} height={260}/><strong>{copy.origin[4]}</strong><span>{copy.origin[5]}</span></div></section>
-      <section><div className="yc-section-title"><span className="yc-eyebrow">{copy.principlesHeading[0]}</span><h2>{copy.principlesHeading[1]}</h2></div><div className="yc-card-grid">{copy.principles.map(([Icon,title,text]) => <article className="yc-content-card" key={title as string}><Icon/><h3>{title as string}</h3><p>{text as string}</p></article>)}</div></section>
-      <section className="yc-inline-cta"><div><span className="yc-eyebrow">{copy.cta[0]}</span><h2>{copy.cta[1]}</h2><p>{copy.cta[2]}</p></div><Link className="yc-button yc-button-primary" href="/contacto">{copy.cta[3]} <ArrowRight/></Link></section>
+      <section className="yc-origin-story">
+        <Image src="/brand/dani.svg" width={640} height={540} unoptimized alt=""/>
+        <div>
+          <span className="yc-eyebrow">{copy.story[0]}</span><h2>{copy.story[1]}</h2>
+          <p>{copy.story[2]}</p><p>{copy.story[3]}</p>
+          <Link className="yc-more" href="/#demo">{copy.story[4]}<ArrowRight/></Link>
+        </div>
+      </section>
+      <div className="yc-process-grid">{copy.principles.map(([title,text],i) => {
+        const Icon = icons[i];
+        return <article key={title}><span><Icon/></span><h2>{title}</h2><p>{text}</p></article>;
+      })}</div>
+      <section className="yc-inline-cta">
+        <div><h2>{copy.cta[0]}</h2><p>{copy.cta[1]}</p></div>
+        <Link className="yc-button yc-button-primary" href="/contacto#escribir">{copy.cta[2]}<ArrowRight/></Link>
+      </section>
     </div>
   </div>;
 }

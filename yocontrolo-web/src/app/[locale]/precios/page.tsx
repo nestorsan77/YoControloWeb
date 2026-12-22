@@ -1,49 +1,79 @@
-import { pageMetadata } from '@/app/seo';
 import type { Metadata } from 'next';
-import Link from '@/app/components/LocalizedLink';
-import { ArrowRight, Check, Crown, Heart, ShieldCheck, Sparkles } from 'lucide-react';
-import PageHero from '@/app/components/PageHero';
+import { Check, Crown, Heart, ShieldCheck, Tag } from 'lucide-react';
+import { pageMetadata } from '@/app/seo';
+import PageHero, { AppLink, Questions } from '@/app/components/PageHero';
 import { getLocale } from '@/app/i18n.server';
 
 const content = {
   es: {
     metadata: ['Planes y precios', 'Empieza gratis con YoControlo y conoce los planes sin anuncios y Pro que estamos preparando.'],
-    hero: ['Precios claros', 'Empieza gratis. Mejora solo si te aporta valor.', 'YoControlo ya se puede usar sin pagar. Los planes de pago todavía no están a la venta: preferimos enseñarte con honestidad qué estamos preparando.'],
+    hero: ['Planes y precios', 'Empieza', 'gratis.', 'Lleva tus cuentas sin tarjeta de crédito ni cuotas mensuales. Los dos planes de pago aún están en preparación.'],
     plans: [
-      { name: 'Gratis', price: '0 €', note: 'Para empezar y seguir', icon: Heart, tone: 'mint', active: true, text: 'La experiencia financiera esencial para registrar y comprender tu dinero.', features: ['Cuentas y movimientos', 'Gastos fijos y deudas', 'Resumen y evolución', 'Gastos compartidos', 'Sincronización entre dispositivos'] },
-      { name: 'Sin anuncios', price: '4,99 €', note: 'Pago único · previsto', icon: ShieldCheck, tone: 'gold', active: false, text: 'Para quien quiere apoyar el proyecto y mantener una experiencia limpia para siempre.', features: ['Todo lo incluido en Gratis', 'Sin espacios publicitarios', 'Una única compra', 'Precio adaptado por país cuando se lance'] },
-      { name: 'Pro', price: 'Próximamente', note: 'En definición', icon: Crown, tone: 'coral', active: false, text: 'Funciones avanzadas que lanzaremos cuando aporten una ventaja real, no por llenar una tabla.', features: ['Todo lo incluido en Sin anuncios', 'Herramientas avanzadas', 'Ventajas por concretar', 'Información antes del lanzamiento'] },
+      { name: 'Gratis', price: '0 €', status: 'Disponible', note: 'Sin cuota mensual', text: 'Para llevar tus cuentas del día a día y organizar los planes en grupo.', features: ['Cuentas y movimientos', 'Calendario, gastos fijos y deudas', 'Resumen y evolución', 'Gastos compartidos', 'Sincronización entre dispositivos'] },
+      { name: 'Sin anuncios', price: '4,99 €', status: 'En preparación', note: 'Pago único previsto', text: 'Para quienes quieren apoyar el proyecto y usar la app sin publicidad.', features: ['Todo el plan Gratis', 'Sin espacios publicitarios', 'Una sola compra', 'Precio adaptado por país al lanzarse'] },
+      { name: 'Pro', price: 'Por definir', status: 'En estudio', note: 'Precio pendiente', text: 'Estamos estudiando qué herramientas avanzadas podrían ayudarte a entender mejor tus gastos.', features: ['Todo el plan Sin anuncios', 'Funciones avanzadas por concretar'] },
     ],
-    available: 'DISPONIBLE', create: 'Crear cuenta', coming: 'Te avisaremos cuando esté listo', honesty: 'Sin letra pequeña', honestyText: 'No cobramos todavía por estos planes y no pediremos un método de pago al crear tu cuenta gratuita. Los precios y ventajas definitivos se publicarán antes de activar cualquier compra.',
+    title: 'Antes de elegir',
+    questions: [
+      ['¿Qué pasa después del primer mes?', 'Puedes seguir usando el plan Gratis. No es un periodo de prueba y no necesitas añadir un método de pago.'],
+      ['¿Puedo comprar ya el plan Sin anuncios?', 'Todavía no. Los 4,99 € son el precio previsto. Publicaremos el importe definitivo para cada país antes de habilitar la compra.'],
+      ['¿Cuándo estará disponible Pro?', 'Aún no hay fecha de lanzamiento. Publicaremos las ventajas y el precio antes de abrir las compras.'],
+    ],
   },
   en: {
     metadata: ['Plans and pricing', 'Start using YoControlo for free and explore the ad-free and Pro plans we are preparing.'],
-    hero: ['Clear pricing', 'Start for free. Upgrade only when it brings real value.', 'YoControlo is already free to use. Paid plans are not on sale yet: we would rather show you honestly what we are preparing.'],
+    hero: ['Plans and pricing', 'Start for', 'free.', 'Track your money without a credit card or a monthly fee. Both paid options are still in the works.'],
     plans: [
-      { name: 'Free', price: '€0', note: 'Start and keep going', icon: Heart, tone: 'mint', active: true, text: 'The essential financial experience for recording and understanding your money.', features: ['Accounts and movements', 'Recurring expenses and debts', 'Overview and trends', 'Shared expenses', 'Sync across devices'] },
-      { name: 'Ad-free', price: '€4.99', note: 'Planned one-time payment', icon: ShieldCheck, tone: 'gold', active: false, text: 'For people who want to support the project and keep a clean experience forever.', features: ['Everything in Free', 'No advertising spaces', 'One purchase only', 'Country-adjusted pricing when launched'] },
-      { name: 'Pro', price: 'Coming soon', note: 'Being defined', icon: Crown, tone: 'coral', active: false, text: 'Advanced tools we will launch when they provide a real advantage, not just to fill a table.', features: ['Everything in Ad-free', 'Advanced tools', 'Benefits to be defined', 'Full details before launch'] },
+      { name: 'Free', price: '€0', status: 'Available', note: 'No monthly fee', text: 'For keeping track of daily expenses and splitting costs with friends.', features: ['Accounts and transactions', 'Calendar, bills and debts', 'Overview and trends', 'Shared expenses', 'Sync across devices'] },
+      { name: 'Ad-free', price: '€4.99', status: 'In progress', note: 'Planned one-time payment', text: 'For people who want to support the project and use the app without ads.', features: ['Everything in Free', 'No advertising spaces', 'One purchase', 'Local pricing at launch'] },
+      { name: 'Pro', price: 'To be set', status: 'In review', note: 'Pricing pending', text: 'We’re exploring advanced tools to help you better understand your spending.', features: ['Everything in Ad-free', 'Advanced features to be confirmed'] },
     ],
-    available: 'AVAILABLE', create: 'Create account', coming: 'We will let you know when it is ready', honesty: 'No small print', honestyText: 'We do not currently charge for these plans and will not ask for a payment method when you create a free account. Final pricing and benefits will be published before any purchase is enabled.',
+    title: 'Before you choose',
+    questions: [
+      ['What happens after the first month?', 'You can keep using the Free plan. There’s no trial period and you don’t need to add a payment method.'],
+      ['Can I buy Ad-free now?', 'Not yet. €4.99 is the planned price. We’ll confirm prices by country before opening purchases.'],
+      ['When will Pro be available?', 'There’s no launch date yet. We’ll publish the benefits and pricing before opening purchases.'],
+    ],
   },
 } as const;
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+const icons = [Heart, ShieldCheck, Crown];
+type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = await getLocale(params);
   const copy = content[locale];
   return pageMetadata('/precios', locale, copy.metadata[0], copy.metadata[1]);
 }
 
-export default async function PricingPage({ params }: { params: Promise<{ locale: string }> }) {
-  const copy = content[await getLocale(params)];
-  return <div className="yc-page">
-    <PageHero eyebrow={copy.hero[0]} icon={Sparkles} title={copy.hero[1]} description={copy.hero[2]} />
+export default async function PricingPage({ params }: Props) {
+  const locale = await getLocale(params);
+  const copy = content[locale];
+  return <div className="yc-page yc-pricing">
+    <PageHero eyebrow={copy.hero[0]} icon={Tag} title={copy.hero[1]} accent={copy.hero[2]} description={copy.hero[3]} />
     <div className="yc-page-body">
-      <div className="yc-pricing-grid">{copy.plans.map(({ name, price, note, icon: Icon, tone, active, text, features }) => <article key={name} className={`yc-pricing-card is-${tone} ${active ? 'is-featured' : ''}`}>
-        <header><span><Icon /></span>{active && <b>{copy.available}</b>}</header><h2>{name}</h2><div className="yc-price">{price}</div><small>{note}</small><p>{text}</p><ul>{features.map((feature) => <li key={feature}><Check />{feature}</li>)}</ul>
-        {active ? <Link className="yc-button yc-button-primary" href="https://app.yocontrolo.net/">{copy.create} <ArrowRight /></Link> : <span className="yc-coming-soon">{copy.coming}</span>}
-      </article>)}</div>
-      <div className="yc-honesty-note"><ShieldCheck /><div><strong>{copy.honesty}</strong><p>{copy.honestyText}</p></div></div>
+      <div className="yc-pricing-grid">
+        {copy.plans.map(({ name, status, price, note, text, features }, index) => {
+          const Icon = icons[index];
+          return <article key={name}>
+            <header>
+              <div><h2>{name}</h2><span>{status}</span></div>
+              <svg aria-hidden="true" viewBox="0 0 96 86" fill="none" stroke="#17212b" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="49" cy="45" r="32" fill="#17212b"/><circle cx="46" cy="42" r="32" fill="#fffaf0"/>
+                <Icon x="24" y="20" width="44" height="44" strokeWidth="1.8" fill={['#ff8971','#7ae2bb','#ffcb51'][index]}/>
+                <path d="M75 5q0 12 12 13-12 1-12 14-1-13-13-14 12-1 13-13ZM7 33l-4-1m11-9-7-8m19-1-4-8" fill="#ffd867"/>
+              </svg>
+            </header>
+            <div className="yc-plan">
+              <strong>{price}</strong><small>{note}</small>
+              <p>{text}</p>
+              <ul>{features.map(feature => <li key={feature}><Check/>{feature}</li>)}</ul>
+              {index === 0 && <AppLink locale={locale}/>}
+            </div>
+          </article>;
+        })}
+      </div>
+      <Questions title={copy.title} items={copy.questions}/>
     </div>
   </div>;
 }

@@ -1,29 +1,53 @@
 import { pageMetadata } from '@/app/seo';
 import type { Metadata } from 'next';
 import Link from '@/app/components/LocalizedLink';
-import { ArrowRight, BarChart3, BellRing, CalendarClock, Check, Landmark, ListFilter, ShieldCheck, Users, WalletCards } from 'lucide-react';
-import PageHero from '@/app/components/PageHero';
+import { ArrowDown, ArrowRight, Check, Plane } from 'lucide-react';
+import TripSplit from '@/app/components/TripSplit';
+import TopicLinks from '@/app/components/TopicLinks';
+import PageHero, { AppLink, Questions } from '@/app/components/PageHero';
 import { getLocale } from '@/app/i18n.server';
 
 const content = {
   es: {
     metadata: ['Gestión de finanzas personales sin conectar bancos', 'Descubre cómo YoControlo organiza cuentas, movimientos, pagos recurrentes, deudas y gastos compartidos.'],
-    hero: ['El producto', 'Una rutina sencilla para una realidad financiera compleja.', 'YoControlo no mueve tu dinero ni necesita entrar en tus bancos. Tú mantienes el control y la aplicación te ayuda a ordenar la información.'],
-    start: ['Cómo empezar', 'De cuentas dispersas a una imagen completa.'],
-    steps: [['01','Crea tu visión','Añade las cuentas que quieras representar: banco diario, ahorro, inversión o efectivo.'],['02','Registra lo importante','Apunta ingresos y gastos, categorízalos y programa los movimientos que se repiten.'],['03','Decide con contexto','Consulta saldo, evolución, deudas y balances compartidos desde una única vista.']],
-    modulesHeading: ['Todo conectado','Cada módulo responde a una pregunta concreta.','¿Cuánto tengo? ¿Qué vence pronto? ¿Quién debe a quién? ¿Qué ha cambiado?'],
-    modules: [[WalletCards,'Movimientos','Historial filtrable por fecha, tipo y categoría, con enlaces al origen de cada gasto compartido.'],[CalendarClock,'Gastos fijos','Recurrencias semanales, mensuales o anuales procesadas por el servidor a su hora.'],[BarChart3,'Resumen','Lectura inmediata de entradas, salidas y evolución sin depender de hojas de cálculo.'],[Users,'Grupos','Planes compartidos, repartos personalizados, confirmaciones y balances por persona.'],[BellRing,'Notificaciones','Avisos no leídos que conducen al gasto, pago o invitación exactos.'],[ShieldCheck,'Seguridad','Autenticación, permisos en servidor, control de sesiones y límites contra abuso.']],
-    group: ['Compartir con claridad','Un gasto general, un reparto flexible.','Indica quién pagó, reparte el total de forma igual o personalizada y solicita la confirmación correspondiente. Cuando alguien devuelve dinero por Bizum, transferencia o efectivo, se registra el acuerdo; YoControlo no custodia ni mueve fondos.','Invitaciones entre usuarios registrados','Portadas personalizadas para cada grupo','Cancelación consistente del gasto y su movimiento','Viaje a Londres','4 participantes','Hotel','Pagado por Nestor','Museos','Reparto personalizado','Todo cuadrado y enlazado'],
+    hero: ['Finanzas personales', '¿Te llega para', 'la escapada?', 'Suma lo que tienes en tus cuentas, mira qué pagos caen antes del viaje y reparte los gastos con el grupo. Todo sin dar acceso a tu banco.'],
+    start: ['Cómo empezar', 'Del primer café al cierre de mes'],
+    steps: [
+      ['01', 'Añade tus cuentas', 'Empieza por la cuenta que más usas. Puedes añadir también efectivo, ahorro e inversiones.'],
+      ['02', 'Apunta el café', 'Registra el importe, la categoría y de dónde salió el dinero. Si pagas con Apple Wallet, puedes configurar un atajo para registrar el gasto.'],
+      ['03', 'Revisa el mes', 'Compara ingresos y gastos y mira qué parte de tu saldo vas a necesitar para los próximos recibos.'],
+    ],
+    modulesHeading: 'Las preguntas de todos los meses',
+    modules: [
+      ['¿En qué me lo he gastado?', 'Filtra tus movimientos por fecha y categoría. Si compartiste el gasto, puedes volver al reparto desde el movimiento.'],
+      ['¿Qué me queda por pagar?', 'Consulta en el calendario los gastos fijos, las deudas y las cuotas de tus financiaciones.'],
+      ['¿Cómo voy respecto al mes pasado?', 'En el resumen puedes comparar lo que llevas de mes con el mismo periodo del mes anterior.'],
+      ['¿Quién puso el dinero?', 'Anota quién adelantó la cena y reparte la cuenta a partes iguales o según lo que pidió cada uno.'],
+      ['¿Ya me han devuelto mi parte?', 'Abre el aviso para ir al pago y confírmalo cuando recibas el dinero.'],
+      ['¿Quién tiene acceso?', 'Tú eliges a quién invitas al grupo. Tu sesión y tus cuentas personales siguen siendo tuyas.'],
+    ],
+    group: ['Gastos compartidos', 'Pablo reserva el hotel. Dani paga los museos.', 'Cambia el número de viajeros o quita los museos para ver cuánto le toca a cada uno. En la app puedes ajustar el reparto y anotar las devoluciones. El dinero os lo enviáis por fuera.', 'Invita al grupo a quienes viajan contigo', 'Ajusta el reparto si alguien se salta un plan', 'Confirma cada devolución al recibirla'],
     cta: ['Tu primera cuenta','Pruébalo con tus propios números.','No necesitas conectar ninguna entidad bancaria.','Abrir la app'],
   },
   en: {
     metadata: ['Personal finance management without bank connections', 'Learn how YoControlo organises accounts, movements, recurring payments, debts and shared expenses.'],
-    hero: ['The product', 'A simple routine for a complex financial reality.', 'YoControlo does not move your money or need access to your banks. You stay in control while the app helps organise the information.'],
-    start: ['Getting started', 'From scattered accounts to one complete picture.'],
-    steps: [['01','Build your view','Add the accounts you want to represent: everyday banking, savings, investments or cash.'],['02','Record what matters','Add income and expenses, categorise them and schedule recurring movements.'],['03','Decide with context','See balances, trends, debts and shared balances from one view.']],
-    modulesHeading: ['Everything connected','Each module answers a specific question.','How much do I have? What is due soon? Who owes whom? What changed?'],
-    modules: [[WalletCards,'Movements','A history you can filter by date, type and category, linked to the source of each shared expense.'],[CalendarClock,'Recurring expenses','Weekly, monthly or yearly schedules processed by the server on time.'],[BarChart3,'Overview','An immediate view of money in, money out and trends without spreadsheets.'],[Users,'Groups','Shared plans, custom splits, confirmations and per-person balances.'],[BellRing,'Notifications','Unread alerts that take you to the exact expense, payment or invitation.'],[ShieldCheck,'Security','Authentication, server-side permissions, session control and anti-abuse limits.']],
-    group: ['Share with clarity','One general expense, one flexible split.','Choose who paid, split the total equally or with custom amounts and request confirmation. When someone pays back by transfer or cash, the agreement is recorded; YoControlo never holds or moves funds.','Invitations between registered users','Custom covers for every group','Consistent deletion of the expense and its movement','London trip','4 participants','Hotel','Paid by Nestor','Museums','Custom split','Everything balanced and linked'],
+    hero: ['Personal finance', 'Can you afford', 'a trip away?', 'Add up your balances, check what’s due before the trip and split costs with your friends. No bank login needed.'],
+    start: ['Getting started', 'From your first coffee to the end of the month'],
+    steps: [
+      ['01', 'Add your accounts', 'Start with your everyday account. You can also add cash, savings and investments.'],
+      ['02', 'Log the coffee', 'Record the amount, category and account. If you pay with Apple Wallet, you can set up a shortcut to log the expense.'],
+      ['03', 'Check your month', 'Compare income and spending and see how much you’ll need for upcoming bills.'],
+    ],
+    modulesHeading: 'Questions that come up every month',
+    modules: [
+      ['Where did it go?', 'Filter transactions by date and category. For shared expenses, open the split from the transaction.'],
+      ['What’s left to pay?', 'Check your calendar for recurring expenses, debts and instalments.'],
+      ['How does this month compare?', 'Compare the month so far with the same period last month in your overview.'],
+      ['Who paid?', 'Log who covered dinner and split the bill equally or according to each person’s order.'],
+      ['Have I been paid back?', 'Open the notification to see the payment and confirm it once the money arrives.'],
+      ['Who has access?', 'You decide who to invite to the group. Your login and personal accounts stay yours.'],
+    ],
+    group: ['Shared expenses', 'Pablo books the hotel. Dani pays for the museums.', 'Change the number of travellers or skip the museums to see the cost per person. In the app you can adjust the split and record repayments. You settle up outside the app.', 'Invite your travel companions', 'Adjust the split if someone skips an activity', 'Confirm each repayment as it arrives'],
     cta: ['Your first account','Try it with your own numbers.','You do not need to connect a bank.','Open the app'],
   },
 } as const;
@@ -35,14 +59,39 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ locale: string }> }) {
-  const copy = content[await getLocale(params)];
+  const locale = await getLocale(params);
+  const copy = content[locale];
+  const es = locale === 'es';
   return <div className="yc-page">
-    <PageHero eyebrow={copy.hero[0]} icon={Landmark} title={copy.hero[1]} description={copy.hero[2]} />
+    <PageHero scene="trip" eyebrow={copy.hero[0]} icon={Plane} title={copy.hero[1]} accent={copy.hero[2]} description={copy.hero[3]}>
+      <div className="yc-hero-links">
+        <AppLink locale={locale}/>
+        <a className="yc-more" href="#grupos">{es ? 'Repartir el viaje' : 'Split the trip'}<ArrowDown/></a>
+      </div>
+    </PageHero>
+    <TopicLinks locale={locale}/>
     <div className="yc-page-body">
-      <section className="yc-process"><div className="yc-section-title"><span className="yc-eyebrow">{copy.start[0]}</span><h2>{copy.start[1]}</h2></div><div className="yc-process-grid">{copy.steps.map(([number,title,text]) => <article key={number}><span>{number}</span><h3>{title}</h3><p>{text}</p></article>)}</div></section>
-      <section className="yc-modules"><div className="yc-section-title"><span className="yc-eyebrow">{copy.modulesHeading[0]}</span><h2>{copy.modulesHeading[1]}</h2><p>{copy.modulesHeading[2]}</p></div><div className="yc-card-grid">{copy.modules.map(([Icon,title,text]) => <article className="yc-content-card" key={title as string}><Icon/><h3>{title as string}</h3><p>{text as string}</p></article>)}</div></section>
-      <section id="grupos" className="yc-product-deep-dive"><div><span className="yc-eyebrow">{copy.group[0]}</span><h2>{copy.group[1]}</h2><p>{copy.group[2]}</p><ul><li><Check/>{copy.group[3]}</li><li><Check/>{copy.group[4]}</li><li><Check/>{copy.group[5]}</li></ul></div><div className="yc-product-ledger"><header><Users/><span><strong>{copy.group[6]}</strong><small>{copy.group[7]}</small></span></header><div><span>{copy.group[8]}</span><strong>{copy === content.es ? '420,00 €' : '€420.00'}</strong><small>{copy.group[9]}</small></div><div><span>{copy.group[10]}</span><strong>{copy === content.es ? '96,00 €' : '€96.00'}</strong><small>{copy.group[11]}</small></div><footer><ListFilter/><span>{copy.group[12]}</span></footer></div></section>
-      <section className="yc-inline-cta"><div><span className="yc-eyebrow">{copy.cta[0]}</span><h2>{copy.cta[1]}</h2><p>{copy.cta[2]}</p></div><Link className="yc-button yc-button-primary" href="https://app.yocontrolo.net/">{copy.cta[3]} <ArrowRight/></Link></section>
+      <section>
+        <div className="yc-section-title"><span className="yc-eyebrow">{copy.start[0]}</span><h2>{copy.start[1]}</h2></div>
+        <div className="yc-process-grid">{copy.steps.map(([number,title,text]) =>
+          <article key={number}><span>{number}</span><h3>{title}</h3><p>{text}</p></article>
+        )}</div>
+      </section>
+      <section id="grupos" className="yc-product-deep-dive">
+        <div>
+          <span className="yc-eyebrow">{copy.group[0]}</span>
+          <h2>{copy.group[1]}</h2>
+          <p>{copy.group[2]}</p>
+          <ul>{copy.group.slice(3).map(item => <li key={item}><Check/>{item}</li>)}</ul>
+          <Link className="yc-more" href="/gastos-compartidos">{es ? 'Cómo funcionan los grupos' : 'How groups work'}<ArrowRight/></Link>
+        </div>
+        <TripSplit locale={locale}/>
+      </section>
+      <Questions title={copy.modulesHeading} items={copy.modules}/>
+      <section className="yc-inline-cta">
+        <div><span className="yc-eyebrow">{copy.cta[0]}</span><h2>{copy.cta[1]}</h2><p>{copy.cta[2]}</p></div>
+        <a className="yc-button yc-button-primary" href="https://app.yocontrolo.net/">{copy.cta[3]} <ArrowRight/></a>
+      </section>
     </div>
   </div>;
 }

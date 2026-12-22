@@ -16,8 +16,8 @@ const sections = [
 
 export default async function PrivacyPage({ params }: { params: Promise<{ locale: string }> }) {
   if (await getLocale(params) === 'en') return <EnglishPrivacyPage />;
-  return <div className="yc-page">
-    <PageHero eyebrow="Privacidad sin promesas vacías" icon={ShieldCheck} title="Qué sabemos, para qué lo usamos y qué puedes decidir." description="YoControlo necesita almacenar información para sincronizar tu cuenta y prestar el servicio. Esta política explica esa realidad con claridad." />
+  return <div className="yc-page yc-legal">
+    <PageHero eyebrow="Información legal" icon={ShieldCheck} title="Política de" accent="privacidad" description="YoControlo necesita almacenar información para sincronizar tu cuenta y prestar el servicio. Esta política explica esa realidad con claridad." />
     <div className="yc-policy-layout">
       <aside><strong>Contenido</strong>{sections.map(([id,label]) => <a key={id} href={`#${id}`}>{label}</a>)}</aside>
       <article className="yc-policy-content">
@@ -38,8 +38,8 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
 const englishSections = [['responsable','Controller'],['datos','Data processed'],['finalidades','Purposes and legal bases'],['proveedores','Providers'],['conservacion','Retention'],['derechos','Your rights'],['cookies','Cookies'],['seguridad','Security']];
 
 function EnglishPrivacyPage() {
-  return <div className="yc-page">
-    <PageHero eyebrow="Privacy without empty promises" icon={ShieldCheck} title="What we know, why we use it and what you can decide." description="YoControlo needs to store information to synchronise your account and provide the service. This policy explains that reality clearly." />
+  return <div className="yc-page yc-legal">
+    <PageHero eyebrow="Legal" icon={ShieldCheck} title="Privacy" accent="policy" description="YoControlo needs to store information to synchronise your account and provide the service. This policy explains that reality clearly." />
     <div className="yc-policy-layout">
       <aside><strong>Contents</strong>{englishSections.map(([id,label]) => <a key={id} href={`#${id}`}>{label}</a>)}</aside>
       <article className="yc-policy-content">

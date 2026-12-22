@@ -1,6 +1,7 @@
 import type { BlogPost } from '../components/BlogPosts';
 
 export const balanceGuide: BlogPost = {
+  category: 'accounts',
   slug: 'cuadrar-saldo-importar-extracto-bancario',
   title: 'Tu saldo no cuadra: cómo importar un extracto sin perder el control',
   titleEn: 'Balance not adding up? How to import a bank statement clearly',
