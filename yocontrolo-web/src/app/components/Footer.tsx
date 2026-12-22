@@ -1,3 +1,4 @@
+import { CookieNotification } from './CookieNotification';
 import Link from './LocalizedLink';
 import { Mail } from 'lucide-react';
 import Brand from './Brand';
@@ -8,7 +9,7 @@ export default function Footer({ locale }: { locale: Locale }) {
   const columns = [
     { title: messages.product, links: [[messages.features, '/gestion-finanzas-personales'], [locale === 'es' ? 'Control de gastos' : 'Expense tracking', '/control-de-gastos'], [locale === 'es' ? 'Gastos compartidos' : 'Shared expenses', '/gastos-compartidos'], [locale === 'es' ? 'Pagos recurrentes' : 'Recurring payments', '/pagos-recurrentes'], [messages.pricing, '/precios'], [messages.openApp, 'https://app.yocontrolo.net/']] },
     { title: 'YoControlo', links: [[messages.about, '/sobre-nosotros'], [messages.blog, '/blog'], [messages.contact, '/contacto']] },
-    { title: messages.legal, links: [[messages.privacy, '/privacy'], [messages.terms, '/terms'], [messages.cookieSettings, '/privacy#cookies']] },
+    { title: messages.legal, links: [[messages.privacy, '/privacy'], [messages.terms, '/terms'], [locale === 'es' ? 'Política de cookies' : 'Cookie policy', '/privacy#cookies']] },
   ];
   return (
     <footer className="yc-site-footer">
@@ -24,7 +25,7 @@ export default function Footer({ locale }: { locale: Locale }) {
       </div>
       <div className="yc-footer-bottom">
         <span>© {new Date().getFullYear()} YoControlo</span>
-        <span>{messages.footerNote}</span>
+        <CookieNotification locale={locale} />
       </div>
     </footer>
   );

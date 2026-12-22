@@ -1,10 +1,12 @@
+import '@/app/sections.css';
+import { categories } from '@/app/components/GuideCover';
 import { localizedPath } from '@/app/localized-path';
 import { pageAlternates } from '@/app/seo';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from '@/app/components/LocalizedLink';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, Clock, Tag } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Clock, List } from 'lucide-react';
 import { blogPosts } from '@/app/components/BlogPosts';
 import SpendingGuide from '@/app/components/SpendingGuide';
 import { getLocale } from '@/app/i18n.server';
@@ -44,7 +46,12 @@ export default async function BlogArticle({ params }: Props) {
   const excerpt = locale === 'en' ? post.excerptEn || post.excerpt : post.excerpt;
   const content = locale === 'en' ? post.contentEn || post.content : post.content;
   // A horizontally scrollable table must also be reachable without a touchscreen.
-  const articleContent = content?.replaceAll('<div class="yc-table-scroll">',
+  // Only the local, authored HTML is used here. Stable numeric anchors work in both languages.
+  const headings: string[] = [];
+  const articleContent = content?.replace(/<h2>([^<]+)<\/h2>/g, (_, heading: string) => {
+    headings.push(heading);
+    return `<h2 id="s${headings.length}">${heading}</h2>`;
+  }).replaceAll('<div class="yc-table-scroll">',
     `<div class="yc-table-scroll" tabindex="0" role="region" aria-label="${locale === 'es' ? 'Tabla con desplazamiento horizontal' : 'Horizontally scrollable table'}">`)
     .replaceAll('<pre class=', '<pre tabindex="0" class=');
   const url = new URL(localizedPath(`/blog/${post.slug}`, locale), PUBLIC_SITE_URL).href;
@@ -68,7 +75,9 @@ export default async function BlogArticle({ params }: Props) {
       },
     ],
   };
-  const relatedPosts = [blogPosts[0], ...blogPosts.slice(-2)].filter(item => item.slug !== slug);
+  const relatedPosts = blogPosts.filter(item => item.slug !== slug)
+    .sort((a,b) => Number(b.category === post.category) - Number(a.category === post.category))
+    .slice(0, 2);
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}/>
     {post.layout === 'spending-guide' ? <SpendingGuide locale={locale}/> : <article className="yc-article">
@@ -76,20 +85,23 @@ export default async function BlogArticle({ params }: Props) {
         <nav className="yc-article-navigation" aria-label="Blog">
           <Link href="/blog"><ArrowLeft/>{locale === 'es' ? 'Volver al blog' : 'Back to blog'}</Link>
         </nav>
-        <span className="yc-eyebrow">{locale === 'es' ? 'Guía YoControlo' : 'YoControlo guide'}</span>
+        <span className="yc-eyebrow">{categories[post.category][locale]}</span>
         <h1>{title}</h1>
         <p>{excerpt}</p>
         <div><span>{locale === 'en' ? post.dateEn || post.date : post.date}</span><span><Clock/>{post.readTime || '5 min'}</span></div>
       </header>
       {post.image && <div className="yc-article-image"><Image src={post.image} alt={locale === 'en' ? post.imageAltEn || post.imageAlt || '' : post.imageAlt || ''} fill priority sizes="(max-width: 1000px) 100vw, 1000px"/></div>}
-      {post.tags && <div className="yc-article-tags">{post.tags.map(tag => <span key={tag}><Tag/>{tag}</span>)}</div>}
+      {headings.length > 1 && <details className="yc-toc">
+        <summary><List/>{locale === 'es' ? 'En esta guía' : 'In this guide'}</summary>
+        <ol>{headings.map((label, index) => <li key={label}><a href={`#s${index + 1}`}>{label}</a></li>)}</ol>
+      </details>}
       <div className="yc-article-content" dangerouslySetInnerHTML={{ __html: articleContent || '' }}/>
     </article>}
     <section className="yc-related-articles" aria-labelledby="related-heading">
       <h2 id="related-heading">{locale === 'es' ? 'Para seguir organizándote' : 'Keep building your overview'}</h2>
       <div>{relatedPosts.map(item => <Link key={item.slug} href={`/blog/${item.slug}`}>
         <h3>{locale === 'es' ? item.title : item.titleEn || item.title}</h3>
-        <p>{locale === 'es' ? item.excerpt : item.excerptEn || item.excerpt}</p>
+        <span className="yc-more">{locale === 'es' ? 'Leer guía' : 'Read guide'}<ArrowRight/></span>
       </Link>)}</div>
     </section>
   </>;

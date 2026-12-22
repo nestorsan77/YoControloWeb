@@ -26,7 +26,9 @@ for (const theme of ['light', 'dark'] as const) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     });
 
-    for (const path of ['/gestion-finanzas-personales', '/precios', '/blog', articlePath, `/en${articlePath}`, '/blog/ahorrar-objetivos-practica', '/blog/controlar-gastos-sin-banco', '/privacy', '/en/terms']) {
+    for (const path of ['/gestion-finanzas-personales', '/precios', '/sobre-nosotros', '/contacto',
+      '/control-de-gastos', '/gastos-compartidos', '/pagos-recurrentes',
+      '/blog', '/blog/gastos-hormiga-como-controlarlos', articlePath, `/en${articlePath}`, '/blog/ahorrar-objetivos-practica', '/blog/controlar-gastos-sin-banco', '/privacy', '/en/terms']) {
       test(`accessible content: ${path}`, async ({ page }) => {
         await page.goto(path);
         await page.getByRole('dialog').getByRole('button', { name: /^(Solo necesarias|Essential only)$/ }).click();

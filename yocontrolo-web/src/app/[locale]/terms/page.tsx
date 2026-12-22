@@ -14,8 +14,8 @@ const sections = [['servicio','El servicio'],['cuenta','Tu cuenta'],['contenido'
 
 export default async function TermsPage({ params }: { params: Promise<{ locale: string }> }) {
   if (await getLocale(params) === 'en') return <EnglishTermsPage />;
-  return <div className="yc-page">
-    <PageHero eyebrow="Condiciones claras" icon={Scale} title="Reglas comprensibles para usar YoControlo." description="Estos términos definen qué ofrece el servicio, qué esperamos de cada cuenta y qué límites conviene conocer antes de utilizarlo." />
+  return <div className="yc-page yc-legal">
+    <PageHero eyebrow="Información legal" icon={Scale} title="Términos" accent="de uso" description="Estos términos definen qué ofrece el servicio, qué esperamos de cada cuenta y qué límites conviene conocer antes de utilizarlo." />
     <div className="yc-policy-layout">
       <aside><strong>Contenido</strong>{sections.map(([id,label]) => <a key={id} href={`#${id}`}>{label}</a>)}</aside>
       <article className="yc-policy-content">
@@ -38,8 +38,8 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
 const englishSections = [['servicio','The service'],['cuenta','Your account'],['contenido','Your data'],['grupos','Shared features'],['uso','Permitted use'],['planes','Plans'],['disponibilidad','Availability'],['baja','Deletion and suspension'],['responsabilidad','Liability'],['cambios','Changes and contact']];
 
 function EnglishTermsPage() {
-  return <div className="yc-page">
-    <PageHero eyebrow="Clear conditions" icon={Scale} title="Understandable rules for using YoControlo." description="These terms define what the service provides, what we expect from each account and which limits you should understand before using it." />
+  return <div className="yc-page yc-legal">
+    <PageHero eyebrow="Legal" icon={Scale} title="Terms" accent="of use" description="These terms define what the service provides, what we expect from each account and which limits you should understand before using it." />
     <div className="yc-policy-layout">
       <aside><strong>Contents</strong>{englishSections.map(([id,label]) => <a key={id} href={`#${id}`}>{label}</a>)}</aside>
       <article className="yc-policy-content">

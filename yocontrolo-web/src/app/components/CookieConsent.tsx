@@ -25,11 +25,23 @@ export function CookieConsent({ locale }: { locale: Locale }) {
   };
   const choices = copy.choices as Array<[keyof CookiePreferences, string, string]>;
 
+  if (!details) {
+    return <div className="yc-cookie-panel yc-cookie-bar" role="dialog" aria-labelledby="cookie-title">
+      <Cookie aria-hidden="true"/>
+      <p id="cookie-title">{locale === 'es' ? 'Solo usamos cookies de analítica, marketing y personalización si las aceptas.' : 'Analytics, marketing and personalisation cookies are optional.'} <Link href="/privacy#cookies">{copy.policy}</Link></p>
+      <footer>
+        <button className="yc-cookie-settings" onClick={() => setDetails(true)}><Settings/>{copy.customize}</button>
+        <button className="yc-consent-choice" onClick={() => updateConsent(initial)}>{copy.only}</button>
+        <button className="yc-consent-choice" onClick={() => updateConsent({ necessary: true, analytics: true, marketing: true, personalization: true })}>{copy.accept}</button>
+      </footer>
+    </div>;
+  }
+
   return <div className="yc-cookie-backdrop" role="presentation"><section className="yc-cookie-panel" role="dialog" aria-modal="true" aria-labelledby="cookie-title">
     <header><span><Cookie/></span><div><small>{copy.eyebrow}</small><h2 id="cookie-title">{copy.title}</h2></div></header>
     <p>{copy.description}</p>
-    {details && <div className="yc-cookie-options"><div><span><ShieldCheck/><b>{copy.necessary}</b><small>{copy.necessaryText}</small></span><em>{copy.always}</em></div>{choices.map(([key,label,text]) => <label key={key}><span><b>{label}</b><small>{text}</small></span><input type="checkbox" checked={preferences[key]} onChange={() => setPreferences((value) => ({ ...value, [key]: !value[key] }))}/><i/></label>)}</div>}
+    <div className="yc-cookie-options"><div><span><ShieldCheck/><b>{copy.necessary}</b><small>{copy.necessaryText}</small></span><em>{copy.always}</em></div>{choices.map(([key,label,text]) => <label key={key}><span><b>{label}</b><small>{text}</small></span><input type="checkbox" checked={preferences[key]} onChange={() => setPreferences((value) => ({ ...value, [key]: !value[key] }))}/><i/></label>)}</div>
     <Link href="/privacy#cookies">{copy.policy}</Link>
-    <footer><button className="yc-cookie-plain" onClick={() => updateConsent(initial)}>{copy.only}</button>{details ? <button className="yc-button yc-button-primary" onClick={() => updateConsent(preferences)}>{copy.save}</button> : <><button className="yc-cookie-settings" onClick={() => setDetails(true)}><Settings/>{copy.customize}</button><button className="yc-button yc-button-primary" onClick={() => updateConsent({ necessary: true, analytics: true, marketing: true, personalization: true })}>{copy.accept}</button></>}</footer>
+    <footer><button className="yc-cookie-plain" onClick={() => updateConsent(initial)}>{copy.only}</button><button className="yc-button yc-button-primary" onClick={() => updateConsent(preferences)}>{copy.save}</button></footer>
   </section></div>;
 }

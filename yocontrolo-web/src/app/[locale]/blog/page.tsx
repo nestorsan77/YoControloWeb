@@ -1,11 +1,10 @@
 import { pageMetadata } from '@/app/seo';
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import { GuideCover, categories } from '@/app/components/GuideCover';
 import Link from '@/app/components/LocalizedLink';
 import { ArrowRight, BookOpen, Clock } from 'lucide-react';
 import { blogPosts } from '@/app/components/BlogPosts';
 import PageHero from '@/app/components/PageHero';
-import '@/app/components/spending-guide.css';
 import { getLocale } from '@/app/i18n.server';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -15,16 +14,34 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function BlogPage({ params }: { params: Promise<{ locale: string }> }) {
   const locale = await getLocale(params);
-  const copy = locale === 'es' ? ['Ideas para tu dinero','Menos trucos. Más hábitos que puedas mantener.','Guías sencillas para construir una visión financiera útil sin depender de que un banco te explique únicamente su parte.','Guía práctica','Leer artículo'] : ['Ideas for your money','Fewer tricks. More habits you can maintain.','Simple guides for building a useful financial view without relying on one bank to explain only its part.','Practical guide','Read article'];
-  return <div className="yc-page">
-    <PageHero eyebrow={copy[0]} icon={BookOpen} title={copy[1]} description={copy[2]} />
-    <div className="yc-page-body"><div className="yc-blog-grid">{blogPosts.map((post, index) => {
-      const title = locale === 'en' ? post.titleEn || post.title : post.title;
-      const excerpt = locale === 'en' ? post.excerptEn || post.excerpt : post.excerpt;
-      return <Link key={post.slug} href={`/blog/${post.slug}`} className={`yc-blog-card ${index === 0 ? 'is-featured' : ''}`}>
-        {post.image && <div className="yc-blog-image"><Image src={post.image} alt="" fill sizes={index === 0 ? '(max-width: 800px) 100vw, 66vw' : '(max-width: 800px) 100vw, 33vw'} /></div>}
-        <div><span className="yc-eyebrow">{copy[3]}</span><h2>{title}</h2><p>{excerpt}</p><footer><span><Clock/>{post.readTime || '5 min'}</span><strong>{copy[4]} <ArrowRight/></strong></footer></div>
-      </Link>;
-    })}</div></div>
+  const es = locale === 'es';
+  const heading = es
+    ? ['Blog de YoControlo', 'Tu dinero,', 'sin rodeos.', 'Del primer café al cierre de mes. Guías con ejemplos y cuentas que puedes hacer mientras lees.']
+    : ['YoControlo blog', 'Everyday money,', 'made simple.', 'From your first coffee to the end of the month. Practical guides with examples you can try as you read.'];
+  return <div className="yc-page yc-blog">
+    <PageHero scene="book" eyebrow={heading[0]} icon={BookOpen} title={heading[1]} accent={heading[2]} description={heading[3]}/>
+    <div className="yc-library">
+      <fieldset>
+        <legend className="sr-only">{es ? 'Filtrar guías por tema' : 'Filter guides by topic'}</legend>
+        <label><input className="sr-only" type="radio" name="topic" value="all" defaultChecked/>{es ? 'Todas' : 'All'}</label>
+        {Object.entries(categories).map(([key,label]) =>
+          <label key={key}><input className="sr-only" type="radio" name="topic" value={key}/>{label[locale]}</label>
+        )}
+      </fieldset>
+      <div className="yc-blog-grid">
+        {blogPosts.map(post => {
+          const title = es ? post.title : post.titleEn || post.title;
+          return <Link key={post.slug} href={`/blog/${post.slug}`} className="yc-blog-card" data-topic={post.category}>
+            <GuideCover slug={post.slug}/>
+            <div>
+              <header><span>{categories[post.category][locale]}</span><span><Clock/>{post.readTime || '5 min'}</span></header>
+              <h2>{title}</h2>
+              <p>{es ? post.excerpt : post.excerptEn || post.excerpt}</p>
+              <strong>{es ? 'Leer guía' : 'Read guide'}<ArrowRight/></strong>
+            </div>
+          </Link>;
+        })}
+      </div>
+    </div>
   </div>;
 }

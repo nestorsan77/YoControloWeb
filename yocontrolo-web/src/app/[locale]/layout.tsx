@@ -1,9 +1,9 @@
+import { display } from '@/app/display';
 import SiteStructuredData from '@/app/components/SiteStructuredData';
 import type { Metadata, Viewport } from 'next';
 import '@/app/globals.css';
 import ClientLayout from '@/app/ClientLayout';
 import { CookieConsent } from '@/app/components/CookieConsent';
-import { CookieNotification } from '@/app/components/CookieNotification';
 import Analytics from '@/app/components/Analytics';
 import { getLocale } from '@/app/i18n.server';
 import { PUBLIC_SITE_URL } from '@/app/site';
@@ -33,12 +33,19 @@ export default async function RootLayout({ children, params }: Readonly<{ childr
   const locale = await getLocale(params.then(value => ({ locale: value.locale || 'es' })));
   return (
     <html lang={locale} suppressHydrationWarning>
-      <body>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `{
+          const preference = document.cookie.match(/(?:^|; )theme=(dark|light)/)?.[1];
+          if (preference ? preference === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+          }
+        }` }} />
+      </head>
+      <body className={display.variable}>
         <SiteStructuredData locale={locale} />
         <Analytics measurementId={process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID} />
         <ClientLayout locale={locale}>{children}</ClientLayout>
         <CookieConsent locale={locale} />
-        <CookieNotification locale={locale} />
       </body>
     </html>
   );
